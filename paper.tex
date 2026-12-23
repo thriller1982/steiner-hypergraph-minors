@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Qingyong Liu},pdftitle={Coloring Hypergraphs with an Excluded Clique Minor}}
+\title{Coloring Hypergraphs with an Excluded Clique Minor}
+\author{Qingyong Liu\\[2pt]\small Independent Researcher\\
+\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{23 December 2026 \quad$\cdot$\quad Preprint v1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive integer $t$, a finite hypergraph with no singleton or empty edges and no complete minor of order $t+1$ has chromatic number at most $4t-2$ and fractional chromatic number at most $3t$. For nonnegative vertex weights we construct $t$ disjoint independent sets covering at least one third of the total weight. The proof uses two overlapping clique models for ordinary coloring and a single model for the weighted result.
+\end{abstract}
+
+Steiner~\cite{steiner} conjectured that excluding a complete minor
+of order $t+1$ forces a hypergraph to be $\lceil3t/2\rceil$-colorable.
+His transfer theorem doubles a graph bound. Combined with Norin's
+$3t-2$ graph bound~\cite{norin} this gives $6t-4$ colors. The fractional
+transfer with the graph bound of Reed and Seymour~\cite{reed} gives
+$4t$. We adapt Norin's two models directly to hyperedges and use a
+weighted independent set argument for the fractional bound.
+The issue in extending a branch is that a crossing edge can constrain
+several uncolored vertices at once. We remove these constraints before
+splitting into components.
+
+\section{Statement and conventions}
+Let $H$ be a finite hypergraph with all edges of size at least two.
+The edges of $H[U]$ are the edges contained in $U$. A nonempty set
+$U$ is connected if every partition into two nonempty parts is crossed
+by an edge of $H[U]$. Disjoint sets touch if an edge in their union
+meets both. A $K_s$ minor is witnessed by a model of $s$ pairwise
+disjoint nonempty connected branch sets that pairwise touch. These
+are the conventions of Steiner~\cite{steiner}. An independent set
+contains no edge. Each color class must be independent.
+
+\begin{theorem}
+If $t\ge1$ is an integer and $H$ has no $K_{t+1}$ minor, then
+\[
+  \chi(H)\le4t-2,\qquad \chi_f(H)\le3t.
+\]
+For every nonnegative vertex weight function $w$ there are $t$
+disjoint independent sets, possibly empty, of total weight at least
+$w(V(H))/3$.
+\end{theorem}
+
+Keep only inclusion-minimal edges. This preserves independent sets,
+and any model found after deletion remains a model before deletion.
+Thus we assume the Sperner property: every proper subset of an edge
+is independent.
+
+\section{Joining marked sets}
+\begin{lemma}
+Suppose $H[C]$ is connected. Let $\mathcal F,\mathcal G$ be two
+families of nonempty subsets of $C$, called marks. Either family
+may be empty and the families may coincide. At least one of the
+following holds.
+\begin{enumerate}
+\item A singleton in $C$ or an edge of $H[C]$ meets every mark of
+one family.
+\item There are $L\in\mathcal F$, $R\in\mathcal G$ and a connected
+set $W\subseteq C$ meeting both, with a partition into independent
+sets $I_0,I_1,I_2$ (empty parts allowed) such that
+\[
+ W\cap L\subseteq I_0,\qquad W\cap R\subseteq I_1\cup I_2.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Assume the first alternative fails. Start with one vertex and repeatedly
+adjoin a whole edge of $H[C]$ meeting the current set and adding a
+vertex. Connectivity allows this until the first set $T$ meeting all
+marks of both families is reached. Some mark was first met by the
+last edge $e$. Choose a mark of the other family disjoint from $e$,
+which exists by assumption. Name the two marks $L$ and $R$ in family
+order. Their intersections with $T$ are nonempty and disjoint.
+
+In $H[T]$ take a shortest chain $e_1,\ldots,e_k$ from $L$ to $R$:
+the first edge meets $L$, the last meets $R$ and consecutive edges
+intersect. Such a chain exists by connectivity of $T$. Its union $W$
+is connected. If $k=1$, take $I_0=e_1\cap L$, $I_1=e_1\setminus L$
+and $I_2=\varnothing$. Both nonempty parts are proper subsets of $e_1$.
+
+For $k\ge2$ only $e_1$ meets $L$ and only $e_k$ meets $R$. Form layers
+\[
+ D_0=W\cap L,\qquad
+ D_i=e_i\setminus\left(D_0\cup\bigcup_{j<i}e_j\right)
+ \quad(1\le i\le k).
+\]
+If $3\mid k$, move $W\cap R$ from $D_k$ into a separate layer
+$D_{k+1}$. Each layer is independent. Indeed $e_2$ meets $e_1$ outside
+$L$, so both first layers are proper subsets of $e_1$. Each later
+layer misses the intersection with the preceding edge.
+
+No edge $f$ of $H[W]$ meets layers $D_i,D_j$ with $j\ge i+3$.
+Otherwise take the first $i$ edges, then $f$, then $e_j,\ldots,e_k$.
+The prefix is empty for $i=0$, when $f$ itself meets $L$. The suffix
+is empty for $j=k+1$, when $f$ meets $R$. This gives a chain of length
+at most $i+1+(k-j+1)<k$, a contradiction. Group the layers by index
+modulo three. A monochromatic edge would lie in one layer. The layer
+containing $W\cap R$ has index $k$ or $k+1$, chosen to be nonzero
+modulo three, as required.
+\end{proof}
+
+\section{The recursive boundary conditions}
+We prove both constructions by induction on the size of the region
+$C$ still to be processed. Outside $C$ maintain one or two clique
+models. In each model the branches are disjoint, but different models
+may overlap. Distinct branch occurrences across all models own
+disjoint sets of colors. Initially the models are empty and $C=V(H)$.
+
+For a branch $A$, a \emph{trace} is $e\cap C$ for an edge
+$e\subseteq A\cup C$ meeting both $A$ and $C$. For each color owned
+by $A$, its class in $C$ must contain no entire trace of $A$.
+Write $N_A=\{x\in C:\{x\}\text{ is a trace of }A\}$.
+Ordinary coloring requires all vertices of $C$ to be colored.
+For the weighted construction we may leave vertices uncolored and
+require selected weight at least $w(C)/3$. Both constructions require
+independent color classes. The empty region is immediate.
+
+\paragraph{Extending a recursive solution.}
+Remove $W\subseteq C$ and absorb it into a branch, or make it a new
+branch. Recurse on $D=C\setminus W$. Use on $W$ only colors owned
+by the enlarged or new branch, respecting independence and all old
+trace restrictions internal to $W$. This suffices: for a monochromatic
+edge meeting both $W$ and $D$, the part in $D$ would be a forbidden
+trace for the color used. If a previously forbidden trace crosses
+the split, apply the same argument to the edge defining it. Old
+restrictions wholly in $D$ persist. Colors unused on $W$ introduce
+no new problems. This reasoning applies separately to each color
+even when two models absorb the same set.
+
+\paragraph{Reducing traces.}
+If a branch $A$ has an inclusion-minimal trace $Y$ of size at least
+two, absorb $Y$ into $A$. Its defining edge makes the union connected.
+The set $Y$ is a proper subset of that edge and hence independent.
+No proper subset of $Y$ is a trace of $A$. In the ordinary construction
+each branch owns two colors, so split $Y$ into two nonempty parts
+and give them these colors after recursion. In the weighted construction
+each branch owns one color. Select all but a lightest vertex of $Y$
+for that color, retaining at least $w(Y)/2$.
+
+We may now assume every trace contains a singleton trace. Thus a
+branch's colors are forbidden precisely on $N_A$. If $H[C]$ is
+disconnected, solve each component separately with the same outside
+models and palette. No internal edge crosses components, and singleton
+restrictions suffice for combining the answers. The weights add.
+This explains the order of the reductions: a larger minimal trace
+could otherwise cross components.
+
+For connected $C$, discard any branch with $N_A=\varnothing$ and free
+its colors, since it has no traces. Every remaining branch touches
+$C$. A model with $t$ branches therefore yields a $K_{t+1}$ model
+by adding $C$. Otherwise each model has at most $t-1$ branches.
+Whenever a recursive step creates a model of order $t+1$, we may
+also return it immediately.
+
+\section{Ordinary coloring}
+Use $2t-1$ pairs of colors and two models $\mathcal A,\mathcal B$,
+one pair per branch. After the reductions at least one pair is free.
+Apply the lemma to the two families of marks $N_A$ and $N_B$ indexed
+by the respective models.
+
+In the first alternative add the singleton or edge $W$ as a new
+branch to the model whose marks it meets. Each intersection with a
+mark witnesses contact with that branch. Assign the free pair, recurse
+and color the singleton with one color or split the edge into two
+nonempty proper subsets and use both colors.
+
+In the second alternative write $L=N_A$ and $R=N_B$. Absorb $W$
+into both $A$ and $B$. Each extension preserves connectivity and
+disjointness within its own model. After recursion give $I_0$ one of
+the colors of $B$ and give $I_1,I_2$ the two colors of $A$. The former
+avoids $N_B$ and the latter avoid $N_A$. The extension argument now
+gives a coloring with $2(2t-1)=4t-2$ colors.
+
+\section{Weighted selection}
+Use one model and $t$ colors, one per branch. There is a free color
+after the reductions. Apply the lemma with both families equal to
+the marks of this model. In the first alternative create a new branch
+with the free color. Select the singleton or all but a lightest vertex
+of the edge, gaining at least $w(W)/2$.
+
+In the second alternative $L=N_A$ and $R=N_B$ are distinct since
+their intersections with $W$ are nonempty and disjoint. Choose a
+heaviest $I_j$. For $j=0$ absorb $W$ only into $B$ and use its color
+on $I_0$. Otherwise absorb $W$ only into $A$ and use its color on
+$I_j$. The selected class avoids the corresponding forbidden vertices.
+Extending just one branch preserves disjointness. Together with the
+recursive selection this gives weight at least
+\[
+ w(C\setminus W)/3+w(W)/3=w(C)/3.
+\]
+At the root a heaviest class has weight at least $w(V(H))/(3t)$.
+The dual program for fractional coloring maximizes $w(V(H))$ over
+nonnegative weights with $w(J)\le1$ for every independent set $J$.
+Thus every feasible objective is at most $3t$. Finite linear programming
+duality proves the fractional bound and completes the theorem.
+\hfill$\square$
+
+\section{Implementation and directed consequence}
+Each step either removes a nonempty set or splits the region into at
+least two nonempty components. Removed sets are disjoint across the
+recursion tree, so there are $O(|V(H)|+1)$ calls. Inclusion tests on
+traces and breadth-first search in the edge intersection graph take
+polynomial time for explicit edge lists. One may assume $t\le |V(H)|$
+for nonempty inputs, using singleton classes otherwise. With rational
+weights this gives polynomial-time constructions of the coloring and
+the weighted witness, or a minor certificate. The weighted algorithm
+does not output all coefficients of a fractional coloring.
+
+Following Steiner~\cite[Section 4.3]{steiner}, take the vertex sets
+of directed cycles in a finite loopless digraph as hyperedges.
+Independent sets are acyclic. A connected set induces a strongly
+connected subdigraph, since chains of intersecting directed cycles
+connect its vertices in both directions. A cycle witnessing contact
+provides arcs in both directions between the branches. Consequently
+a digraph excluding the bidirected complete graph of order $t+1$ as
+a strong minor has dichromatic number at most $4t-2$ and fractional
+dichromatic number at most $3t$. Enumerating the cycle hypergraph
+need not take polynomial time in the digraph input.
+
+
+\paragraph{Disclosure.}
+AI systems assisted in developing the argument, drafting the manuscript
+and checking the proof. This preprint has not undergone peer review
+or formal verification.
+\begin{thebibliography}{9}
+\bibitem{steiner} R. Steiner, \href{https://doi.org/10.1016/j.ejc.2024.103971}{Coloring hypergraphs with excluded minors}, \emph{European J. Combin.} \textbf{120} (2024), 103971.
+\bibitem{norin} S. Norin, $3t-2$ colours suffice, \href{https://arxiv.org/abs/2612.26943}{arXiv:2612.26943} (2026).
+\bibitem{reed} B. Reed and P. Seymour, \href{https://cgm.cs.mcgill.ca/~breed/SummerNSERC04/frachad.pdf}{Fractional colouring and Hadwiger's conjecture}, \emph{J. Combin. Theory Ser. B} \textbf{74} (1998), 147--152.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the metadata below."
+title: "Coloring Hypergraphs with an Excluded Clique Minor"
+authors:
+  - family-names: Liu
+    given-names: Qingyong
+    orcid: https://orcid.org/0009-0005-9968-512X
+version: 1.0.0
+date-released: 2026-12-23
+url: https://github.com/thriller1982/steiner-hypergraph-minors
+preferred-citation:
+  type: unpublished
+  title: "Coloring Hypergraphs with an Excluded Clique Minor"
+  authors:
+    - family-names: Liu
+      given-names: Qingyong
+      orcid: https://orcid.org/0009-0005-9968-512X
+  year: 2026
+  url: https://github.com/thriller1982/steiner-hypergraph-minors
