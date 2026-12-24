@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "Coloring Hypergraphs with an Excluded Clique Minor"
+  description: >-
+    For every finite hypergraph with no singleton or empty hyperedges and
+    no complete minor of order t+1, the ordinary chromatic number is at
+    most 4t-2 and the fractional chromatic number at most 3t. For arbitrary
+    nonnegative real vertex weights, t pairwise disjoint independent sets
+    cover at least one third of the total weight.
+  authors:
+    - name: "Qingyong Liu"
+      github: "thriller1982"
+      orcid: "0009-0005-9968-512X"
+  responsible_maintainers: ["Qingyong Liu"]
+  license: MIT
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C15", "05C83"]
+sources:
+  - title: "Coloring Hypergraphs with an Excluded Clique Minor"
+    authors: ["Qingyong Liu"]
+    type: paper
+    relationship: formalizes
+    location: "https://github.com/thriller1982/steiner-hypergraph-minors/blob/b0c1b891ad24af988da4dcee3e9d84a3a1bd7a2b/paper.pdf"
+    note: "Theorem 1, all three clauses, preprint v1.0.0."
+  - title: "Coloring hypergraphs with excluded minors"
+    authors: ["R. Steiner"]
+    type: paper
+    relationship: background
+    location: "https://doi.org/10.1016/j.ejc.2024.103971"
+    note: "Hypergraph minor conventions and conjecture."
+status:
+  scope: "All finite hypergraphs, all positive integers t, ordinary, weighted and primal fractional bounds. No algorithmic complexity claim."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT"
+      models: []
+      tool_setup: "AI-assisted Lean 4.37.0 development and checking with pinned Mathlib."
+  notes: "The manuscript was already given by the author. All three conclusions are proved in Lean; the original JavaScript checks are independent finite diagnostics."
+fidelity:
+  divergences: >-
+    Vertices form a finite type and edges are Finsets. Connectivity is defined
+    by induced crossing cuts; branch contact requires an entire hyperedge in
+    the union meeting both branches. The fractional result is given in primal
+    nonnegative real coefficients. The proof uses finite-dimensional convex
+    separation instead of invoking LP duality as an axiom. The three
+    intentional challenge placeholders are excluded from proof-side counts.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Cloud clean compilation and axiom checks performed. Palomar comparator, independent kernel and automated review remain unrun."
+alignment:
+  namespace: Steiner.Palomar
+  statements:
+    - source: "Theorem 1: ordinary chromatic number at most 4t-2"
+      lean: Steiner.Palomar.chromatic_main
+      module: Solution
+      status: proved
+    - source: "Theorem 1: t disjoint independent sets cover one third of any nonnegative weight"
+      lean: Steiner.Palomar.weighted_main
+      module: Solution
+      status: proved
+    - source: "Theorem 1: fractional chromatic number at most 3t"
+      lean: Steiner.Palomar.fractional_main
+      module: Solution
+      status: proved
