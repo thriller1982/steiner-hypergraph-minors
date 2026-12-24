@@ -1,9 +1,40 @@
 module
-public import Steiner.Model
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Push
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Fintype.BigOperators
 
 @[expose] public section
+namespace Steiner
+open Finset
+open scoped BigOperators
+
+variable {V : Type*} [DecidableEq V]
+
+/-- A finite family of finite vertex sets, each representing one hyperedge. -/
+abbrev Hypergraph (V : Type*) := Finset (Finset V)
+
+/-- A nonempty vertex set whose every nontrivial cut is crossed by an edge contained in the set. -/
+def Connected (H : Hypergraph V) (S : Finset V) : Prop :=
+  S.Nonempty ∧ ∀ A ⊆ S, A.Nonempty → (S \ A).Nonempty →
+    ∃ e ∈ H, e ⊆ S ∧ (e ∩ A).Nonempty ∧ (e ∩ (S \ A)).Nonempty
+
+/-- Two vertex sets touch if a hyperedge contained in their union meets both. -/
+def Touch (H : Hypergraph V) (A B : Finset V) : Prop :=
+  ∃ e ∈ H, e ⊆ A ∪ B ∧ (e ∩ A).Nonempty ∧ (e ∩ B).Nonempty
+
+/-- A complete minor of order s consists of s disjoint connected branch sets touching pairwise. -/
+def CliqueMinor (H : Hypergraph V) (s : ℕ) : Prop :=
+  ∃ B : Fin s → Finset V,
+    (∀ i, Connected H (B i)) ∧
+    (∀ i j, i ≠ j → Disjoint (B i) (B j)) ∧
+    (∀ i j, i ≠ j → Touch H (B i) (B j))
+
+end Steiner
+
 namespace Steiner.Palomar
 open Finset
 open scoped BigOperators

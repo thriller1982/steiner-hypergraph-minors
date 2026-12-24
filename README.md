@@ -16,7 +16,7 @@ A clique minor consists of disjoint connected branch sets that touch pairwise. C
 
 ## Checking the statements
 
-Read [Challenge.lean](Challenge.lean) against [Steiner/Model.lean](Steiner/Model.lean). Each of the three targets has one intentional placeholder. [Solution.lean](Solution.lean) imports the proofs without importing the challenge. The complete proof library contains no placeholders.
+[Challenge.lean](Challenge.lean) imports only Mathlib. Its four definitions reproduce those in [Steiner/Model.lean](Steiner/Model.lean) so the challenge can be compiled in isolation. Each of the three targets has one intentional placeholder. [Solution.lean](Solution.lean) imports the proofs without importing the challenge. The complete proof library contains no placeholders.
 
 With Lean 4.37.0 and the pinned Lake manifest, run:
 
