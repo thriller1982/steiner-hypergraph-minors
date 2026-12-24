@@ -1,0 +1,3 @@
+'Steiner.Palomar.chromatic_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.Palomar.weighted_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.Palomar.fractional_main' depends on axioms: [propext, Classical.choice, Quot.sound]

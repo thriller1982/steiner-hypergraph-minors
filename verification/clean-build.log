@@ -1,0 +1,48 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+BUILD Steiner.Model
+BUILD Steiner.Connectivity
+BUILD Steiner.Boundary
+BUILD Steiner.Layering
+BUILD Steiner.Marks
+BUILD Steiner.Chains
+BUILD Steiner.ChainGeometry
+BUILD Steiner.ChainLayers
+BUILD Steiner.Joining
+BUILD Steiner.Targets
+BUILD Steiner.Packing
+BUILD Steiner.Models
+BUILD Steiner.Capacity
+BUILD Steiner.Traces
+BUILD Steiner.Assign
+BUILD Steiner.Recursion
+BUILD Steiner.Parts
+BUILD Steiner.Ordinary
+BUILD Steiner.Weighted
+BUILD Steiner.Fractional
+BUILD Steiner.Main
+BUILD Steiner.Directed
+CHECK Steiner.lean
+CHECK Controls.lean
+CHECK Audit.lean
+'Steiner.exists_minimalEdge_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.compatible_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.compatible_of_minimal_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.compatible_of_singleton_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.exists_shortest_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.shortest_no_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.joining_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.model_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.free_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.solve_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.ordinary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.fractional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.paper_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.chromatic_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.weighted_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.fractional_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steiner.directed_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all modules, controls and axiom declarations
+Exit code: 0
+Elapsed seconds: 39.93
+Maximum child RSS KiB: 2622756

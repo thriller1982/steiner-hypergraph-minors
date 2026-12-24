@@ -1,0 +1,13 @@
+audit.js: OK
+CITATION.cff: OK
+LICENSE: OK
+LICENSE-DOCS.md: OK
+paper.pdf: OK
+paper.tex: OK
+README.md: OK
+solve.js: OK
+verify.js: OK
+Exhaustive through 5 vertices {"clutters":7020,"connected":6439,"pairs":1146902,"chains":{"1":2650780,"2":88920,"3":3144,"4":120},"residuals":85842,"sampled":0,"growth":0}
+Including seeded trials and long paths {"clutters":7020,"connected":6439,"pairs":1160218,"chains":{"1":2662714,"2":90247,"3":3187,"4":121,"5":1,"6":1,"7":1,"8":1,"9":1,"10":1,"11":1,"12":1,"13":1,"14":1,"15":1},"residuals":85842,"sampled":11796,"growth":11796}
+Through n=5 {"ordinary":25961,"weighted":51922,"minor":26991}
+Including 5000 seeded inputs {"ordinary":29763,"weighted":55724,"minor":29387}

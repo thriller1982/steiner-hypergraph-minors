@@ -1,0 +1,19 @@
+import Steiner.Directed
+#print axioms Steiner.exists_minimalEdge_below
+#print axioms Steiner.compatible_glue
+#print axioms Steiner.compatible_of_minimal_trace
+#print axioms Steiner.compatible_of_singleton_traces
+#print axioms Steiner.exists_shortest_chain
+#print axioms Steiner.shortest_no_shortcut
+#print axioms Steiner.joining_lemma
+#print axioms Steiner.model_extend
+#print axioms Steiner.free_slot
+#print axioms Steiner.solve_recursion
+#print axioms Steiner.ordinary_bound
+#print axioms Steiner.weighted_bound
+#print axioms Steiner.fractional_bound
+#print axioms Steiner.paper_theorem
+#print axioms Steiner.chromatic_main
+#print axioms Steiner.weighted_main
+#print axioms Steiner.fractional_main
+#print axioms Steiner.directed_main
